@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>循環訓練計時</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-64.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="循環訓練計時">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f3f4f8;--ink:#2a3340;--ink2:#667085;--sig:#f2967b}
+@media(prefers-color-scheme:dark){:root{--bg:#13161c;--ink:#e9edf3;--ink2:#a0aabb}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.w{max-width:420px;text-align:center}
+img{width:120px;height:120px;border-radius:27px;box-shadow:0 8px 24px rgba(42,51,64,.15)}
+h1{font-size:24px;margin:16px 0 4px}p{color:var(--ink2);margin:6px 0}
+a.go{display:block;margin:22px 0 10px;padding:16px;border-radius:16px;background:var(--sig);color:#2a1410;font-weight:700;font-size:18px;text-decoration:none}
+ol{text-align:left;color:var(--ink2);padding-left:22px;margin:14px 0 0;font-size:15px}
+#jump{display:none}
+</style></head><body><div class="w">
+<img src="icon-180.png" alt="">
+<h1>循環訓練計時</h1>
+<p id="st">開啟中…</p>
+<a class="go" id="go" href="#">開啟 App</a>
+<ol id="how"><li>按下面 Safari 的「分享」按鈕。</li><li>選「加入主畫面」，圖示就是上面這個。</li><li>之後從主畫面點它，會直接進入 App。</li></ol>
+</div>
+<script>
+var BASE = 'https://script.google.com/macros/s/AKfycbzAtJ_kZHT9qwzansQOouvZ046IKhtATRqfxfPtDt-g_GtXiqX5JWZh1QtEdmljVIZO/exec';
+var code = ''; try { code = new URLSearchParams(location.search).get('code') || ''; } catch (e) { /* 忽略 */ }
+var APP = code ? BASE + '?code=' + encodeURIComponent(code) : BASE; // 邀請碼只放在你手機捷徑的網址裡，不寫在這個公開網頁上
+document.getElementById('go').href = APP;
+var help = /[?&]help\b/.test(location.search), seen = false;
+try { seen = localStorage.getItem('wt.launcher') === '1'; } catch (e) { /* 忽略 */ }
+var standalone = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+if (!help && (standalone || seen)) { // 從主畫面開啟（或加入過主畫面後再來）：直接轉到 App
+  document.getElementById('st').textContent = '開啟中…'; document.getElementById('how').style.display = 'none';
+  location.replace(APP);
+} else { // 第一次用瀏覽器開：先顯示說明，讓你能加入主畫面
+  document.getElementById('st').textContent = '第一次使用：先加入主畫面，之後從主畫面開啟。';
+  try { localStorage.setItem('wt.launcher', '1'); } catch (e) { /* 忽略 */ }
+}
+</script></body></html>
